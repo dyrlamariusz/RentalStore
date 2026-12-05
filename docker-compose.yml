@@ -1,0 +1,46 @@
+services:
+  # REST API used by the customer shop (Swagger at http://localhost:5200/swagger)
+  api:
+    build:
+      context: .
+      dockerfile: RentalStore.WebAPI/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__RentalStore: Data Source=/data/RentalStore.db
+      Seed__ImageBaseUrl: http://localhost:5100
+    volumes:
+      - rentalstore-data:/data
+    ports:
+      - "5200:8080"
+
+  # Admin panel (Blazor Server): equipment, categories, rentals; also serves /images
+  admin:
+    build:
+      context: .
+      dockerfile: RentalStore.BlazorServer/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__RentalStore: Data Source=/data/RentalStore.db
+      Seed__Enabled: "false"   # the API seeds the shared database
+    volumes:
+      - rentalstore-data:/data
+    ports:
+      - "5100:8080"
+    depends_on:
+      - api
+    restart: on-failure
+
+  # Customer shop (Blazor WebAssembly served by nginx)
+  shop:
+    build:
+      context: .
+      dockerfile: RentalStore.BlazorClientv2/Dockerfile
+      args:
+        API_URL: http://localhost:5200
+    ports:
+      - "5300:80"
+    depends_on:
+      - api
+
+volumes:
+  rentalstore-data:

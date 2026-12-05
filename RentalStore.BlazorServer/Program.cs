@@ -23,13 +23,19 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
+    // Prices are in PLN; do not depend on the host/container culture.
+    var culture = new System.Globalization.CultureInfo("pl-PL");
+    System.Globalization.CultureInfo.DefaultThreadCurrentCulture = culture;
+    System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = culture;
+
     builder.Services.AddRazorPages();
     builder.Services.AddServerSideBlazor();
     builder.Services.AddBlazoredToast();
 
     builder.Services.AddAutoMapper(typeof(RentalStoreMappingProfile));
 
-    var sqliteConnectionString = "Data Source=" + Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + "\\RentalStore.db";
+    var sqliteConnectionString = builder.Configuration.GetConnectionString("RentalStore")
+        ?? $"Data Source={Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RentalStore.db")}";
     builder.Services.AddDbContext<RentalStoreDbContext>(options =>
         options.UseSqlite(sqliteConnectionString));
 
@@ -39,6 +45,9 @@ try
     builder.Services.AddScoped<IRentalRepository, RentalRepository>();
     builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
+    builder.Services.AddScoped(sp => new DataSeeder(
+        sp.GetRequiredService<RentalStoreDbContext>(),
+        builder.Configuration["Seed:ImageBaseUrl"]));
     builder.Services.AddScoped<IEquipmentService, EquipmentService>();
     builder.Services.AddScoped<IRentalService, RentalService>();
     builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -58,6 +67,14 @@ try
     {
         app.UseExceptionHandler("/Error");
         app.UseHsts();
+    }
+
+    // Admin panel and Web API share one SQLite file. When both run together (docker-compose)
+    // only the API seeds it (Seed__Enabled=false here) to avoid inserting demo data twice.
+    if (app.Configuration.GetValue("Seed:Enabled", true))
+    {
+        using var scope = app.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<DataSeeder>().Seed();
     }
 
     app.UseHttpsRedirection();

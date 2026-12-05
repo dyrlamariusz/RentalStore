@@ -15,6 +15,7 @@ namespace RentalStore.BlazorClientv2.Services
         Task ClearCart();
     }
 
+    // The cart lives in sessionStorage: it survives page reloads but is dropped when the tab is closed.
     public class CartService : ICartService
     {
         private readonly IJSRuntime _jsRuntime;
@@ -48,7 +49,7 @@ namespace RentalStore.BlazorClientv2.Services
 
         public async Task<List<CartItemDto>> GetCartItems()
         {
-            var cartJson = await _jsRuntime.InvokeAsync<string>("localStorage.getItem", "cart");
+            var cartJson = await _jsRuntime.InvokeAsync<string>("sessionStorage.getItem", "cart");
             return cartJson == null ? new List<CartItemDto>() : System.Text.Json.JsonSerializer.Deserialize<List<CartItemDto>>(cartJson);
         }
 
@@ -77,12 +78,12 @@ namespace RentalStore.BlazorClientv2.Services
         public async Task SaveCartItems(List<CartItemDto> cart)
         {
             var cartJson = System.Text.Json.JsonSerializer.Serialize(cart);
-            await _jsRuntime.InvokeVoidAsync("localStorage.setItem", "cart", cartJson);
+            await _jsRuntime.InvokeVoidAsync("sessionStorage.setItem", "cart", cartJson);
         }
 
         public async Task ClearCart()
         {
-            await _jsRuntime.InvokeVoidAsync("localStorage.removeItem", "cart");
+            await _jsRuntime.InvokeVoidAsync("sessionStorage.removeItem", "cart");
         }
     }
 }

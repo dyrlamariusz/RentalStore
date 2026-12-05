@@ -370,3 +370,8 @@ FodyWeavers.xsd
 
 # Ignore the Dokumentacja folder
 Dokumentacja/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal

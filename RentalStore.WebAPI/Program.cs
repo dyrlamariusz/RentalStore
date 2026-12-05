@@ -35,7 +35,8 @@ try
 
     builder.Services.AddFluentValidationAutoValidation();
 
-    var sqliteConnectionString = "Data Source=" + Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + "\\RentalStore.db";
+    var sqliteConnectionString = builder.Configuration.GetConnectionString("RentalStore")
+        ?? $"Data Source={Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RentalStore.db")}";
     builder.Services.AddDbContext<RentalStoreDbContext>(options =>
         options.UseSqlite(sqliteConnectionString));
 
@@ -48,7 +49,9 @@ try
     builder.Services.AddScoped<IRentalRepository, RentalRepository>();
     builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
-    builder.Services.AddScoped<DataSeeder>();
+    builder.Services.AddScoped(sp => new DataSeeder(
+        sp.GetRequiredService<RentalStoreDbContext>(),
+        builder.Configuration["Seed:ImageBaseUrl"]));
     builder.Services.AddScoped<IEquipmentService, EquipmentService>();
     builder.Services.AddScoped<IRentalService, RentalService>();
     builder.Services.AddScoped<ICategoryService, CategoryService>();

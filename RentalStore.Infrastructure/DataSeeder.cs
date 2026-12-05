@@ -1,4 +1,4 @@
-﻿using RentalStore.Domain.Models;
+using RentalStore.Domain.Models;
 using RentalStore.SharedKernel.Dto;
 using Condition = RentalStore.Domain.Models.Condition;
 
@@ -6,16 +6,24 @@ namespace RentalStore.Infrastructure
 {
     public class DataSeeder
     {
-        private readonly RentalStoreDbContext _dbContext;
+        public const string DefaultImageBaseUrl = "https://localhost:7269";
 
-        public DataSeeder(RentalStoreDbContext context)
+        private readonly RentalStoreDbContext _dbContext;
+        private readonly string _imageBaseUrl;
+
+        /// <param name="imageBaseUrl">Public URL of the admin panel (RentalStore.BlazorServer), which serves /images.</param>
+        public DataSeeder(RentalStoreDbContext context, string? imageBaseUrl = null)
         {
             this._dbContext = context;
+            this._imageBaseUrl = (string.IsNullOrWhiteSpace(imageBaseUrl) ? DefaultImageBaseUrl : imageBaseUrl).TrimEnd('/');
         }
+
+        private string Img(string fileName) => $"{_imageBaseUrl}/images/{fileName}";
 
         public void Seed()
         {
-            _dbContext.Database.EnsureDeleted();
+            // Create the schema on first run and seed demo data only into an empty database,
+            // so data entered in the app survives restarts.
             _dbContext.Database.EnsureCreated();
 
             if (_dbContext.Database.CanConnect())
@@ -24,16 +32,16 @@ namespace RentalStore.Infrastructure
                 {
                     var categories = new List<Category>
                 {
-                    new Category { CategoryName = "Narty zjazdowe", Description = "Sprzęt narciarski", ImageUrl = "https://localhost:7269/images/default_skis.png" },
-                    new Category { CategoryName = "Rower", Description = "Rower górski", ImageUrl = "https://localhost:7269/images/default_bicycle.png" },
-                    new Category { CategoryName = "Narty biegowe", Description = "Sprzęt do narciarstwa biegowego", ImageUrl = "https://localhost:7269/images/run_skis.png" },
-                    new Category { CategoryName = "Deski snowboardowe", Description = "Sprzęt snowboardowy", ImageUrl = "https://localhost:7269/images/snowboard.png" },
-                    new Category { CategoryName = "Kajaki", Description = "Sprzęt kajakowy", ImageUrl = "https://localhost:7269/images/default_kayak.png" },
-                    new Category { CategoryName = "Rolki", Description = "Sprzęt do jazdy na rolkach", ImageUrl = "https://localhost:7269/images/default_rollerblades.png" },
-                    new Category { CategoryName = "Łyżwy", Description = "Sprzęt do jazdy na łyżwach", ImageUrl = "https://localhost:7269/images/default_skates.png" },
-                    new Category { CategoryName = "Hulajnogi", Description = "Sprzęt do jazdy na hulajnodze", ImageUrl = "https://localhost:7269/images/default_scooter.png" },
-                    new Category { CategoryName = "Namioty", Description = "Sprzęt campingowy", ImageUrl = "https://localhost:7269/images/default_tent.png" },
-                    new Category { CategoryName = "Sprzęt wspinaczkowy", Description = "Sprzęt do wspinaczki", ImageUrl = "https://localhost:7269/images/default_hike.png" }
+                    new Category { CategoryName = "Narty zjazdowe", Description = "Sprzęt narciarski", ImageUrl = Img("default_skis.png") },
+                    new Category { CategoryName = "Rower", Description = "Rower górski", ImageUrl = Img("default_bicycle.png") },
+                    new Category { CategoryName = "Narty biegowe", Description = "Sprzęt do narciarstwa biegowego", ImageUrl = Img("run_skis.png") },
+                    new Category { CategoryName = "Deski snowboardowe", Description = "Sprzęt snowboardowy", ImageUrl = Img("snowboard.png") },
+                    new Category { CategoryName = "Kajaki", Description = "Sprzęt kajakowy", ImageUrl = Img("default_kayak.png") },
+                    new Category { CategoryName = "Rolki", Description = "Sprzęt do jazdy na rolkach", ImageUrl = Img("default_rollerblades.png") },
+                    new Category { CategoryName = "Łyżwy", Description = "Sprzęt do jazdy na łyżwach", ImageUrl = Img("default_skates.png") },
+                    new Category { CategoryName = "Hulajnogi", Description = "Sprzęt do jazdy na hulajnodze", ImageUrl = Img("default_scooter.png") },
+                    new Category { CategoryName = "Namioty", Description = "Sprzęt campingowy", ImageUrl = Img("default_tent.png") },
+                    new Category { CategoryName = "Sprzęt wspinaczkowy", Description = "Sprzęt do wspinaczki", ImageUrl = Img("default_hike.png") }
                 };
                     _dbContext.Categories.AddRange(categories);
                     _dbContext.SaveChanges();
@@ -58,7 +66,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 15,
                         PricePerDay = 200,
-                        ImageUrl = "https://localhost:7269/images/women_skis.png"
+                        ImageUrl = Img("women_skis.png")
                     },
                     new Equipment
                     {
@@ -71,7 +79,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 10,
                         PricePerDay = 210,
-                        ImageUrl = "https://localhost:7269/images/men_skis.png"
+                        ImageUrl = Img("men_skis.png")
                     },
                     new Equipment
                     {
@@ -84,7 +92,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 15,
                         PricePerDay = 170,
-                        ImageUrl = "https://localhost:7269/images/specific_bicycle2.png"
+                        ImageUrl = Img("specific_bicycle2.png")
                     },
                     new Equipment
                     {
@@ -97,7 +105,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 12,
                         PricePerDay = 200,
-                        ImageUrl = "https://localhost:7269/images/specific_bicycle.png"
+                        ImageUrl = Img("specific_bicycle.png")
                     },
                     new Equipment
                     {
@@ -110,7 +118,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 10,
                         PricePerDay = 150,
-                        ImageUrl = "https://localhost:7269/images/run_skis.png"
+                        ImageUrl = Img("run_skis.png")
                     },
                     new Equipment
                     {
@@ -123,7 +131,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 20,
                         PricePerDay = 220,
-                        ImageUrl = "https://localhost:7269/images/snowboard.png"
+                        ImageUrl = Img("snowboard.png")
                     },
                     new Equipment
                     {
@@ -136,7 +144,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 8,
                         PricePerDay = 250,
-                        ImageUrl = "https://localhost:7269/images/specific_kayak.png"
+                        ImageUrl = Img("specific_kayak.png")
                     },
                     new Equipment
                     {
@@ -149,7 +157,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 25,
                         PricePerDay = 100,
-                        ImageUrl = "https://localhost:7269/images/specific_rollerblades.png"
+                        ImageUrl = Img("specific_rollerblades.png")
                     },
                     new Equipment
                     {
@@ -162,7 +170,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 18,
                         PricePerDay = 120,
-                        ImageUrl = "https://localhost:7269/images/specific_skates.png"
+                        ImageUrl = Img("specific_skates.png")
                     },
                     new Equipment
                     {
@@ -175,7 +183,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 20,
                         PricePerDay = 80,
-                        ImageUrl = "https://localhost:7269/images/specific_scooter.png"
+                        ImageUrl = Img("specific_scooter.png")
                     },
                     new Equipment
                     {
@@ -188,7 +196,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 15,
                         PricePerDay = 50,
-                        ImageUrl = "https://localhost:7269/images/specific_tent.png"
+                        ImageUrl = Img("specific_tent.png")
                     },
                     new Equipment
                     {
@@ -201,7 +209,7 @@ namespace RentalStore.Infrastructure
                         Condition = Condition.New,
                         QuantityInStock = 30,
                         PricePerDay = 30,
-                        ImageUrl = "https://localhost:7269/images/specific_hike.png"
+                        ImageUrl = Img("specific_hike.png")
                     }
                     });
                     _dbContext.Equipments.AddRange(equipments);
@@ -220,6 +228,7 @@ namespace RentalStore.Infrastructure
                         CustomerSurname = "Krotkiewicz",
                         CustomerEmail = "karina@vp.pl",
                         CustomerPhone = "99711",
+                        Total = (2 * 200 + 1 * 210) * 7,
                         Details = new List<RentalDetail>
                     {
                         new RentalDetail
@@ -244,6 +253,7 @@ namespace RentalStore.Infrastructure
                         CustomerSurname = "Kowalski",
                         CustomerEmail = "jan@vp.pl",
                         CustomerPhone = "123456789",
+                        Total = (170 + 200) * 7,
                         Details = new List<RentalDetail>
                     {
                         new RentalDetail

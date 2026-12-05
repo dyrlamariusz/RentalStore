@@ -33,7 +33,7 @@ namespace RentalStore.BlazorServer.Services
         {
             FileInfo fileInfo = new FileInfo(file.Name);
             var fileName = Guid.NewGuid().ToString() + fileInfo.Extension;
-            var dir = $"{_webHostEnvironment.WebRootPath}\\images";
+            var dir = Path.Combine(_webHostEnvironment.WebRootPath, "images");
             if (!Directory.Exists(dir))
             {
                 Directory.CreateDirectory(dir);

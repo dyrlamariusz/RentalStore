@@ -1,4 +1,4 @@
-using RentalStore.Domain.Models;
+﻿using RentalStore.Domain.Models;
 using RentalStore.SharedKernel.Dto;
 using Condition = RentalStore.Domain.Models.Condition;
 
@@ -32,16 +32,16 @@ namespace RentalStore.Infrastructure
                 {
                     var categories = new List<Category>
                 {
-                    new Category { CategoryName = "Narty zjazdowe", Description = "Sprzęt narciarski", ImageUrl = Img("default_skis.png") },
-                    new Category { CategoryName = "Rower", Description = "Rower górski", ImageUrl = Img("default_bicycle.png") },
-                    new Category { CategoryName = "Narty biegowe", Description = "Sprzęt do narciarstwa biegowego", ImageUrl = Img("run_skis.png") },
-                    new Category { CategoryName = "Deski snowboardowe", Description = "Sprzęt snowboardowy", ImageUrl = Img("snowboard.png") },
-                    new Category { CategoryName = "Kajaki", Description = "Sprzęt kajakowy", ImageUrl = Img("default_kayak.png") },
-                    new Category { CategoryName = "Rolki", Description = "Sprzęt do jazdy na rolkach", ImageUrl = Img("default_rollerblades.png") },
-                    new Category { CategoryName = "Łyżwy", Description = "Sprzęt do jazdy na łyżwach", ImageUrl = Img("default_skates.png") },
-                    new Category { CategoryName = "Hulajnogi", Description = "Sprzęt do jazdy na hulajnodze", ImageUrl = Img("default_scooter.png") },
-                    new Category { CategoryName = "Namioty", Description = "Sprzęt campingowy", ImageUrl = Img("default_tent.png") },
-                    new Category { CategoryName = "Sprzęt wspinaczkowy", Description = "Sprzęt do wspinaczki", ImageUrl = Img("default_hike.png") }
+                    new Category { CategoryName = "Downhill skis", Description = "Alpine skiing equipment", ImageUrl = Img("default_skis.png") },
+                    new Category { CategoryName = "Bicycles", Description = "Mountain and road bikes", ImageUrl = Img("default_bicycle.png") },
+                    new Category { CategoryName = "Cross-country skis", Description = "Cross-country skiing equipment", ImageUrl = Img("run_skis.png") },
+                    new Category { CategoryName = "Snowboards", Description = "Snowboarding equipment", ImageUrl = Img("snowboard.png") },
+                    new Category { CategoryName = "Kayaks", Description = "Kayaking equipment", ImageUrl = Img("default_kayak.png") },
+                    new Category { CategoryName = "Inline skates", Description = "Inline skating equipment", ImageUrl = Img("default_rollerblades.png") },
+                    new Category { CategoryName = "Ice skates", Description = "Ice skating equipment", ImageUrl = Img("default_skates.png") },
+                    new Category { CategoryName = "Scooters", Description = "Kick and electric scooters", ImageUrl = Img("default_scooter.png") },
+                    new Category { CategoryName = "Tents", Description = "Camping equipment", ImageUrl = Img("default_tent.png") },
+                    new Category { CategoryName = "Climbing gear", Description = "Climbing equipment", ImageUrl = Img("default_hike.png") }
                 };
                     _dbContext.Categories.AddRange(categories);
                     _dbContext.SaveChanges();
@@ -57,9 +57,9 @@ namespace RentalStore.Infrastructure
                 {
                     new Equipment
                     {
-                        Name = "Narty zjazdowe damskie",
-                        CategoryId = categories.First(c => c.CategoryName == "Narty zjazdowe").CategoryId,
-                        Description = "Super szybkie narty damskie. Idealne w góry jak i w jezdzie po asfalcie.",
+                        Name = "Women's downhill skis",
+                        CategoryId = categories.First(c => c.CategoryName == "Downhill skis").CategoryId,
+                        Description = "Fast, responsive women's skis for groomed slopes.",
                         Brand = "ROSSIGNOL",
                         Model = "Nova 6",
                         Availability = true,
@@ -70,9 +70,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Narty zjazdowe męskie",
-                        CategoryId = categories.First(c => c.CategoryName == "Narty zjazdowe").CategoryId,
-                        Description = "Super szybkie narty męskie. Idealne w góry jak i w jezdzie po asfalcie.",
+                        Name = "Men's downhill skis",
+                        CategoryId = categories.First(c => c.CategoryName == "Downhill skis").CategoryId,
+                        Description = "Fast, stable men's skis for carving on groomed slopes.",
                         Brand = "Atomic",
                         Model = "Redster",
                         Availability = true,
@@ -83,9 +83,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Rower górski",
-                        CategoryId = categories.First(c => c.CategoryName == "Rower").CategoryId,
-                        Description = "Wygodny i lekki rower górski. Idealny do jazdy po górach.",
+                        Name = "Mountain bike",
+                        CategoryId = categories.First(c => c.CategoryName == "Bicycles").CategoryId,
+                        Description = "Comfortable, lightweight mountain bike for trails.",
                         Brand = "Kross",
                         Model = "Hexagon 6.0",
                         Availability = true,
@@ -96,9 +96,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Rower szosowy",
-                        CategoryId = categories.First(c => c.CategoryName == "Rower").CategoryId,
-                        Description = "Szybki rower szosowy, idealny do jazdy po asfaltowych drogach.",
+                        Name = "Road bike",
+                        CategoryId = categories.First(c => c.CategoryName == "Bicycles").CategoryId,
+                        Description = "Fast road bike for paved roads.",
                         Brand = "Giant",
                         Model = "TCR Advanced",
                         Availability = true,
@@ -109,9 +109,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Narty biegowe",
-                        CategoryId = categories.First(c => c.CategoryName == "Narty biegowe").CategoryId,
-                        Description = "Idealne narty do biegów na długie dystanse.",
+                        Name = "Cross-country skis",
+                        CategoryId = categories.First(c => c.CategoryName == "Cross-country skis").CategoryId,
+                        Description = "Skis built for long-distance cross-country runs.",
                         Brand = "Fischer",
                         Model = "Twin Skin Pro",
                         Availability = true,
@@ -122,9 +122,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Deska snowboardowa",
-                        CategoryId = categories.First(c => c.CategoryName == "Deski snowboardowe").CategoryId,
-                        Description = "Deska snowboardowa idealna dla początkujących i zaawansowanych.",
+                        Name = "Snowboard",
+                        CategoryId = categories.First(c => c.CategoryName == "Snowboards").CategoryId,
+                        Description = "All-mountain snowboard for beginners and advanced riders.",
                         Brand = "Burton",
                         Model = "Custom",
                         Availability = true,
@@ -135,9 +135,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Kajak dwuosobowy",
-                        CategoryId = categories.First(c => c.CategoryName == "Kajaki").CategoryId,
-                        Description = "Stabilny kajak dwuosobowy, idealny na jeziora i rzeki.",
+                        Name = "Two-person kayak",
+                        CategoryId = categories.First(c => c.CategoryName == "Kayaks").CategoryId,
+                        Description = "Stable two-person kayak for lakes and rivers.",
                         Brand = "Intex",
                         Model = "Explorer K2",
                         Availability = true,
@@ -148,9 +148,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Rolki fitness",
-                        CategoryId = categories.First(c => c.CategoryName == "Rolki").CategoryId,
-                        Description = "Wygodne rolki do jazdy rekreacyjnej i fitness.",
+                        Name = "Fitness inline skates",
+                        CategoryId = categories.First(c => c.CategoryName == "Inline skates").CategoryId,
+                        Description = "Comfortable skates for recreation and fitness.",
                         Brand = "Rollerblade",
                         Model = "Macroblade 80",
                         Availability = true,
@@ -161,9 +161,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Łyżwy hokejowe",
-                        CategoryId = categories.First(c => c.CategoryName == "Łyżwy").CategoryId,
-                        Description = "Profesjonalne łyżwy hokejowe, idealne do gry i rekreacyjnej jazdy.",
+                        Name = "Hockey skates",
+                        CategoryId = categories.First(c => c.CategoryName == "Ice skates").CategoryId,
+                        Description = "Professional hockey skates for games and recreational skating.",
                         Brand = "Bauer",
                         Model = "Vapor X2.9",
                         Availability = true,
@@ -174,9 +174,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Hulajnoga elektryczna",
-                        CategoryId = categories.First(c => c.CategoryName == "Hulajnogi").CategoryId,
-                        Description = "Elektryczna hulajnoga, idealna do szybkiego przemieszczania się po mieście.",
+                        Name = "Electric scooter",
+                        CategoryId = categories.First(c => c.CategoryName == "Scooters").CategoryId,
+                        Description = "Electric scooter for getting around the city quickly.",
                         Brand = "Xiaomi",
                         Model = "Mi Electric Scooter",
                         Availability = true,
@@ -187,9 +187,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Namiot dwuosobowy",
-                        CategoryId = categories.First(c => c.CategoryName == "Namioty").CategoryId,
-                        Description = "Lekki i łatwy do rozłożenia namiot dwuosobowy.",
+                        Name = "Two-person tent",
+                        CategoryId = categories.First(c => c.CategoryName == "Tents").CategoryId,
+                        Description = "Lightweight two-person tent that pitches in seconds.",
                         Brand = "Quechua",
                         Model = "2 Seconds",
                         Availability = true,
@@ -200,9 +200,9 @@ namespace RentalStore.Infrastructure
                     },
                     new Equipment
                     {
-                        Name = "Kask wspinaczkowy",
-                        CategoryId = categories.First(c => c.CategoryName == "Sprzęt wspinaczkowy").CategoryId,
-                        Description = "Bezpieczny kask wspinaczkowy z regulacją.",
+                        Name = "Climbing helmet",
+                        CategoryId = categories.First(c => c.CategoryName == "Climbing gear").CategoryId,
+                        Description = "Adjustable, certified climbing helmet.",
                         Brand = "Petzl",
                         Model = "Meteor",
                         Availability = true,
@@ -226,8 +226,8 @@ namespace RentalStore.Infrastructure
                         Status = RentalStatus.Active,
                         CustomerName = "Karina",
                         CustomerSurname = "Krotkiewicz",
-                        CustomerEmail = "karina@vp.pl",
-                        CustomerPhone = "99711",
+                        CustomerEmail = "karina@example.com",
+                        CustomerPhone = "600100200",
                         Total = (2 * 200 + 1 * 210) * 7,
                         Details = new List<RentalDetail>
                     {
@@ -251,7 +251,7 @@ namespace RentalStore.Infrastructure
                         Status = RentalStatus.Completed,
                         CustomerName = "Jan",
                         CustomerSurname = "Kowalski",
-                        CustomerEmail = "jan@vp.pl",
+                        CustomerEmail = "jan@example.com",
                         CustomerPhone = "123456789",
                         Total = (170 + 200) * 7,
                         Details = new List<RentalDetail>

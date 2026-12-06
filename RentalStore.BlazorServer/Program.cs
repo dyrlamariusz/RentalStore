@@ -24,7 +24,9 @@ try
     var builder = WebApplication.CreateBuilder(args);
 
     // Prices are in PLN; do not depend on the host/container culture.
-    var culture = new System.Globalization.CultureInfo("pl-PL");
+    var culture = (System.Globalization.CultureInfo)new System.Globalization.CultureInfo("en-US").Clone();
+    culture.NumberFormat.CurrencySymbol = "PLN";
+    culture.NumberFormat.CurrencyPositivePattern = 3; // "200.00 PLN"
     System.Globalization.CultureInfo.DefaultThreadCurrentCulture = culture;
     System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = culture;
 

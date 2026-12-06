@@ -23,7 +23,7 @@ namespace RentalStore.WebAPI.Controllers
         public ActionResult<IEnumerable<RentalDto>> Get()
         {
             var result = _rentalService.GetAll();
-            _logger.LogDebug("Pobrano listę wszystkich wypożyczeń");
+            _logger.LogDebug("Fetched all rentals");
             return Ok(result);
         }
 
@@ -38,7 +38,7 @@ namespace RentalStore.WebAPI.Controllers
             {
                 return NotFound();
             }
-            _logger.LogDebug($"Pobrano wypożyczenie o id = {id}");
+            _logger.LogDebug($"Fetched rental with id = {id}");
             return Ok(result);
         }
 
@@ -53,7 +53,7 @@ namespace RentalStore.WebAPI.Controllers
             }
 
             var id = _rentalService.Create(dto);
-            _logger.LogDebug($"Utworzono nowe wypożyczenie z id = {id}");
+            _logger.LogDebug($"Created rental with id = {id}");
             var actionName = nameof(Get);
             var routeValues = new { id };
             return CreatedAtAction(actionName, routeValues, null);
@@ -68,7 +68,7 @@ namespace RentalStore.WebAPI.Controllers
             try
             {
                 _rentalService.Update(id, dto);
-                _logger.LogDebug($"Zaktualizowano wypożyczenie z id = {id}");
+                _logger.LogDebug($"Updated rental with id = {id}");
                 return NoContent();
             }
             catch (NotFoundException ex)
@@ -81,7 +81,7 @@ namespace RentalStore.WebAPI.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Błąd podczas aktualizacji wypożyczenia");
+                _logger.LogError(ex, "Error while updating rental");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -98,7 +98,7 @@ namespace RentalStore.WebAPI.Controllers
             try
             {
                 _rentalService.Delete(id);
-                _logger.LogDebug($"Usunięto wypożyczenie z id = {id}");
+                _logger.LogDebug($"Deleted rental with id = {id}");
                 return NoContent();
             }
             catch (NotFoundException ex)
@@ -115,7 +115,7 @@ namespace RentalStore.WebAPI.Controllers
             try
             {
                 _rentalService.CompleteRental(id);
-                _logger.LogDebug($"Zakończono wypożyczenie z id = {id}");
+                _logger.LogDebug($"Completed rental with id = {id}");
                 return NoContent();
             }
             catch (NotFoundException ex)

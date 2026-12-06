@@ -22,7 +22,7 @@ namespace RentalStore.Application.Controllers
         public ActionResult<IEnumerable<EquipmentDto>> Get()
         {
             var result = _equipmentService.GetAll();
-            _logger.LogDebug("Pobrano listę wszystkich sprzętów");
+            _logger.LogDebug("Fetched all equipment");
             return Ok(result);
         }
 
@@ -35,7 +35,7 @@ namespace RentalStore.Application.Controllers
             try
             {
                 var result = _equipmentService.GetById(id);
-                _logger.LogDebug($"Pobrano sprzęt o id = {id}");
+                _logger.LogDebug($"Fetched equipment with id = {id}");
                 return Ok(result);
             }
             catch (NotFoundException ex)
@@ -55,7 +55,7 @@ namespace RentalStore.Application.Controllers
             }
 
             var id = _equipmentService.Create(dto);
-            _logger.LogDebug($"Utworzono nowy sprzęt z id = {id}");
+            _logger.LogDebug($"Created equipment with id = {id}");
             var actionName = nameof(Get);
             var routeValues = new { id };
             return CreatedAtAction(actionName, routeValues, null);
@@ -69,7 +69,7 @@ namespace RentalStore.Application.Controllers
             try
             {
                 _equipmentService.Delete(id);
-                _logger.LogDebug($"Usunięto sprzęt z id = {id}");
+                _logger.LogDebug($"Deleted equipment with id = {id}");
                 return NoContent();
             }
             catch (NotFoundException ex)
@@ -78,7 +78,7 @@ namespace RentalStore.Application.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Błąd podczas usuwania sprzętu");
+                _logger.LogError(ex, "Error while deleting equipment");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -92,7 +92,7 @@ namespace RentalStore.Application.Controllers
             try
             {
                 _equipmentService.Update(id, dto);
-                _logger.LogDebug($"Zaktualizowano sprzęt z id = {id}");
+                _logger.LogDebug($"Updated equipment with id = {id}");
                 return NoContent();
             }
             catch (NotFoundException ex)
@@ -105,7 +105,7 @@ namespace RentalStore.Application.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Błąd podczas aktualizacji sprzętu");
+                _logger.LogError(ex, "Error while updating equipment");
                 return StatusCode(500, "Internal server error");
             }
         }
@@ -125,7 +125,7 @@ namespace RentalStore.Application.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Błąd podczas pobierania sprzętu na podstawie nazwy kategorii");
+                _logger.LogError(ex, "Error while fetching equipment by category name");
                 return StatusCode(500, "Internal server error");
             }
         }

@@ -35,8 +35,9 @@ namespace RentalStore.Application.Controllers
                 return BadRequest();
             }
 
-            var dir = Directory.GetCurrentDirectory();
-            var filePath = Path.Combine(dir, "Files", file.FileName);
+            var dir = Path.Combine(Directory.GetCurrentDirectory(), "Files");
+            Directory.CreateDirectory(dir);
+            var filePath = Path.Combine(dir, Path.GetFileName(file.FileName));
 
             using (var stream = new FileStream(filePath, FileMode.Create))
             {

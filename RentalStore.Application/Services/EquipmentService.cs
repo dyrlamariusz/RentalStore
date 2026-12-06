@@ -59,11 +59,11 @@ namespace RentalStore.Application.Services
         public List<EquipmentDto> GetAll()
         {
             var equipment = _uow.EquipmentRepository.GetAll();
-            var categories = _uow.CategoryRepository.GetAll(); // Pobranie wszystkich kategorii
+            var categories = _uow.CategoryRepository.GetAll(); // Load all categories
 
             var result = _mapper.Map<List<EquipmentDto>>(equipment, opt =>
             {
-                opt.Items["categories"] = categories; // Przekazanie kategorii do opcji mapowania
+                opt.Items["categories"] = categories; // Pass the categories to the mapping options
             });
 
             return result;
@@ -82,11 +82,11 @@ namespace RentalStore.Application.Services
                 throw new NotFoundException("Equipment not found");
             }
 
-            var categories = _uow.CategoryRepository.GetAll(); // Pobranie wszystkich kategorii
+            var categories = _uow.CategoryRepository.GetAll(); // Load all categories
 
             var result = _mapper.Map<EquipmentDto>(equipment, opt =>
             {
-                opt.Items["categories"] = categories; // Przekazanie kategorii do opcji mapowania
+                opt.Items["categories"] = categories; // Pass the categories to the mapping options
             });
 
             return result;
@@ -120,11 +120,11 @@ namespace RentalStore.Application.Services
         public List<EquipmentDto> GetEquipmentByCategoryName(string categoryName)
         {
             var equipments = _uow.EquipmentRepository.GetEquipmentByCategoryName(categoryName);
-            var categories = _uow.CategoryRepository.GetAll(); // Pobranie wszystkich kategorii
+            var categories = _uow.CategoryRepository.GetAll(); // Load all categories
 
             var result = _mapper.Map<List<EquipmentDto>>(equipments, opt =>
             {
-                opt.Items["categories"] = categories; // Przekazanie kategorii do opcji mapowania
+                opt.Items["categories"] = categories; // Pass the categories to the mapping options
             });
 
             return result;

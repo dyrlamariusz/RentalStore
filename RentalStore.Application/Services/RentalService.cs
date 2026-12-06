@@ -53,7 +53,7 @@ namespace RentalStore.Application.Services
                 throw new NotFoundException("Rental not found");
             }
 
-            // Przywrócenie ilości sprzętu na stan magazynowy
+            // Return the rented quantity to stock
             foreach (var detail in rental.Details)
             {
                 var equipment = _uow.EquipmentRepository.Get(detail.EquipmentId);

@@ -23,7 +23,7 @@ namespace RentalStore.Application.Controllers
         public ActionResult<IEnumerable<CategoryDto>> Get()
         {
             var result = _categoryService.GetAll();
-            _logger.LogDebug("Pobrano listę wszystkich kategorii");
+            _logger.LogDebug("Fetched all categories");
             return Ok(result);
         }
 
@@ -38,7 +38,7 @@ namespace RentalStore.Application.Controllers
             {
                 return NotFound();
             }
-            _logger.LogDebug($"Pobrano kategorie o id = {id}");
+            _logger.LogDebug($"Fetched category with id = {id}");
             return Ok(result);
         }
 
@@ -53,7 +53,7 @@ namespace RentalStore.Application.Controllers
             }
 
             var id = _categoryService.Create(dto);
-            _logger.LogDebug($"Utworzono nową kategorie z id = {id}");
+            _logger.LogDebug($"Created category with id = {id}");
             var actionName = nameof(Get);
             var routeValues = new { id };
             return CreatedAtAction(actionName, routeValues, null);
@@ -70,7 +70,7 @@ namespace RentalStore.Application.Controllers
                 return NotFound();
             }
             _categoryService.Delete(id);
-            _logger.LogDebug($"Usunieto kategorie z id = {id}");
+            _logger.LogDebug($"Deleted category with id = {id}");
             return NoContent();
         }
 
@@ -92,7 +92,7 @@ namespace RentalStore.Application.Controllers
             }
 
             _categoryService.Update(dto);
-            _logger.LogDebug($"Zaktualizowano kategoriez id = {id}");
+            _logger.LogDebug($"Updated category with id = {id}");
             return NoContent();
         }
     }
